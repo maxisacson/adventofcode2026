@@ -27,7 +27,7 @@ def process_file(f):
         dist[p] = 0
 
         while unvisited:
-            q = sorted(unvisited, key=lambda k: dist[k])[0]
+            q = min(unvisited, key=lambda k: dist[k])
             unvisited.remove(q)
 
             for n in filter(lambda v: v in unvisited, map[q]):
